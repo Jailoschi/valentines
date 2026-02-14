@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&family=Sacramento&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe5f1 50%, #fff0f8 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Hearts Background */
+        .hearts-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: floatHeart 8s ease-in infinite;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                bottom: -50px;
+                opacity: 0;
+                transform: translateX(0) rotate(0deg);
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                bottom: 110vh;
+                opacity: 0;
+                transform: translateX(100px) rotate(360deg);
+            }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Screen Sections */
+        .screen {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .screen.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Welcome Screen */
+        .welcome-card {
+            background: white;
+            border-radius: 30px;
+            padding: 50px 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.2);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-card::before {
+            content: '💕';
+            position: absolute;
+            top: -30px;
+            left: -30px;
+            font-size: 100px;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+        }
+
+        .welcome-card::after {
+            content: '💖';
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            font-size: 100px;
+            opacity: 0.1;
+            transform: rotate(15deg);
+        }
+
+        .welcome-title {
+            font-family: 'Sacramento', cursive;
+            font-size: 56px;
+            background: linear-gradient(135deg, #ff6b9d, #c06c84);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-subtitle {
+            font-size: 18px;
+            color: #ff6b9d;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #ff6b9d, #ffa69e);
+            border: none;
+            color: white;
+            padding: 18px 50px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .start-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Love Cards */
+        .love-cards {
+            display: grid;
+            gap: 20px;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .love-card {
+            background: white;
+            border-radius: 25px;
+            padding: 30px 25px;
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.15);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 157, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .love-card:active {
+            transform: scale(0.98);
+        }
+
+        .love-card.unlocked {
+            background: linear-gradient(135deg, #fff0f5, #ffe8f0);
+            border: 2px solid #ff6b9d;
+            box-shadow: 0 15px 50px rgba(255, 107, 157, 0.3);
+        }
+
+        .love-card.unlocked::before {
+            left: 100%;
+        }
+
+        .love-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .love-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ff6b9d;
+            margin-bottom: 10px;
+        }
+
+        .love-text {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.7;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .love-card.unlocked .love-text {
+            max-height: 500px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .progress-label {
+            text-align: center;
+            font-size: 16px;
+            color: #ff6b9d;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 107, 157, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b9d, #ffa69e);
+            width: 0%;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(255, 107, 157, 0.5);
+        }
+
+        /* Final Message */
+        .final-card {
+            background: white;
+            border-radius: 30px;
+            padding: 50px 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.25);
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .final-hearts {
+            font-size: 70px;
+            margin-bottom: 20px;
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+        }
+
+        .final-title {
+            font-family: 'Sacramento', cursive;
+            font-size: 48px;
+            background: linear-gradient(135deg, #ff6b9d, #c06c84);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 25px;
+        }
+
+        .final-message {
+            font-size: 17px;
+            line-height: 1.9;
+            color: #555;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .final-love {
+            font-family: 'Sacramento', cursive;
+            font-size: 42px;
+            color: #ff6b9d;
+            margin-top: 20px;
+        }
+
+        /* Continue Button */
+        .continue-btn {
+            background: linear-gradient(135deg, #ff6b9d, #ffa69e);
+            border: none;
+            color: white;
+            padding: 16px 45px;
+            font-size: 17px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.9);
+        }
+
+        .continue-btn.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+
+        .continue-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Instruction Text */
+        .instruction {
+            text-align: center;
+            font-size: 18px;
+            color: #ff6b9d;
+            margin-bottom: 30px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        /* Sparkle Effect */
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #ff6b9d;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkleAnim 1s ease-out;
+        }
+
+        @keyframes sparkleAnim {
+            0% {
+                transform: translate(0, 0) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile Optimizations */
+        @media (max-width: 480px) {
+            .welcome-title {
+                font-size: 48px;
+            }
+            
+            .final-title {
+                font-size: 40px;
+            }
+            
+            .welcome-card, .final-card {
+                padding: 40px 25px;
+            }
+            
+            .love-card {
+                padding: 25px 20px;
+            }
+            
+            .start-btn, .continue-btn {
+                padding: 16px 40px;
+                font-size: 16px;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Hide scrollbar but keep functionality */
+        body::-webkit-scrollbar {
+            width: 0px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="container">
+        <!-- Screen 1: Welcome -->
+        <div class="screen visible" id="screen1">
+            <div class="welcome-card">
+                <div class="welcome-title">Happy Valentine's Day</div>
+                <div class="welcome-subtitle">I have something special for you 💕</div>
+                <button class="start-btn" onclick="goToScreen(2)">Open Your Gift ✨</button>
+            </div>
+        </div>
+
+        <!-- Screen 2: Love Reasons -->
+        <div class="screen" id="screen2">
+            <div class="instruction">
+                Tap each card to discover<br>
+                why you're so special to me 💖
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-label" id="progressLabel">0 / 4 unlocked</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="love-cards">
+                <div class="love-card" onclick="unlockCard(0)">
+                    <div class="love-icon">✨</div>
+                    <div class="love-title">Your Smile</div>
+                    <div class="love-text">
+                        Your smile lights up my entire world. Every time I see it, whether in person or even just thinking about it, it makes everything better. There's something magical about the way you smile that I absolutely adore. 😊💕
+                    </div>
+                </div>
+
+                <div class="love-card" onclick="unlockCard(1)">
+                    <div class="love-icon">💫</div>
+                    <div class="love-title">Your Laugh</div>
+                    <div class="love-text">
+                        Your laugh is music to my ears. It's genuine, beautiful, and contagious. When you laugh, I can't help but smile. Making you happy makes me happy, and I want to keep hearing that amazing laugh forever. 🎵💖
+                    </div>
+                </div>
+
+                <div class="love-card" onclick="unlockCard(2)">
+                    <div class="love-icon">🌟</div>
+                    <div class="love-title">Your Personality</div>
+                    <div class="love-text">
+                        Everything about who you are just feels right. You're kind, funny, smart, and so easy to be around. Talking to you is effortless, and being with you feels natural. You're exactly the type of person I want in my life. 💝
+                    </div>
+                </div>
+
+                <div class="love-card" onclick="unlockCard(3)">
+                    <div class="love-icon">💕</div>
+                    <div class="love-title">Everything</div>
+                    <div class="love-text">
+                        Honestly, it's not just one thing - it's everything about you. The way you are, the way you make me feel, how comfortable I am around you... You're amazing, and I'm so lucky to have you as my Valentine. 🌹💖
+                    </div>
+                </div>
+            </div>
+
+            <button class="continue-btn" id="continueBtn" onclick="goToScreen(3)">
+                Continue 💕
+            </button>
+        </div>
+
+        <!-- Screen 3: Final Message -->
+        <div class="screen" id="screen3">
+            <div class="final-card">
+                <div class="final-hearts">💕💖💗</div>
+                <div class="final-title">To My Valentine</div>
+                <div class="final-message">
+                    Being with you has been incredible 🌟<br><br>
+                    Every moment we share, every laugh,<br>
+                    every conversation... it all means so much to me 💭<br><br>
+                    I'm so happy you're mine,<br>
+                    and I can't wait for all the amazing times ahead 💫
+                </div>
+                <div class="final-love">Happy Valentine's Day! 💕</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.textContent = ['💕', '💖', '💗', '💝'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            document.getElementById('heartsBg').appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 8000);
+        }
+
+        // Create hearts continuously
+        setInterval(createFloatingHeart, 800);
+        for (let i = 0; i < 10; i++) {
+            setTimeout(createFloatingHeart, i * 300);
+        }
+
+        // Track unlocked cards
+        let unlockedCount = 0;
+        const cardStates = [false, false, false, false];
+
+        function unlockCard(index) {
+            const cards = document.querySelectorAll('.love-card');
+            const card = cards[index];
+            
+            if (!cardStates[index]) {
+                card.classList.add('unlocked');
+                cardStates[index] = true;
+                unlockedCount++;
+                
+                // Create sparkles
+                createSparkles(card);
+                
+                // Update progress
+                updateProgress();
+                
+                // Show continue button when all unlocked
+                if (unlockedCount === 4) {
+                    setTimeout(() => {
+                        document.getElementById('continueBtn').classList.add('show');
+                    }, 500);
+                }
+            }
+        }
+
+        function updateProgress() {
+            const percentage = (unlockedCount / 4) * 100;
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressLabel').textContent = `${unlockedCount} / 4 unlocked`;
+        }
+
+        function createSparkles(element) {
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            for (let i = 0; i < 12; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                
+                const angle = (Math.PI * 2 * i) / 12;
+                const distance = 50;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+                
+                sparkle.style.left = centerX + 'px';
+                sparkle.style.top = centerY + 'px';
+                sparkle.style.setProperty('--tx', tx + 'px');
+                sparkle.style.setProperty('--ty', ty + 'px');
+                
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+        }
+
+        // Screen navigation
+        let currentScreen = 1;
+        function goToScreen(screenNum) {
+            // Hide current screen
+            document.getElementById('screen' + currentScreen).classList.remove('visible');
+            
+            // Show new screen
+            setTimeout(() => {
+                currentScreen = screenNum;
+                const newScreen = document.getElementById('screen' + screenNum);
+                newScreen.scrollIntoView({ behavior: 'smooth' });
+                
+                setTimeout(() => {
+                    newScreen.classList.add('visible');
+                    
+                    // Create heart burst on final screen
+                    if (screenNum === 3) {
+                        setTimeout(createHeartBurst, 300);
+                    }
+                }, 100);
+            }, 400);
+        }
+
+        // Create heart burst for final screen
+        function createHeartBurst() {
+            const hearts = ['💕', '💖', '💗', '💝', '✨', '🌟'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.style.position = 'fixed';
+                    heart.style.fontSize = '30px';
+                    heart.style.left = '50%';
+                    heart.style.top = '30%';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.zIndex = '1000';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    
+                    const angle = (Math.PI * 2 * i) / 30;
+                    const distance = Math.random() * 200 + 100;
+                    
+                    heart.animate([
+                        { 
+                            transform: 'translate(-50%, -50%) scale(0) rotate(0deg)',
+                            opacity: 1 
+                        },
+                        { 
+                            transform: `translate(calc(-50% + ${Math.cos(angle) * distance}px), calc(-50% + ${Math.sin(angle) * distance}px)) scale(1.5) rotate(${Math.random() * 360}deg)`,
+                            opacity: 0 
+                        }
+                    ], {
+                        duration: 1500,
+                        easing: 'cubic-bezier(0.68, -0.55, 0.265, 1.55)'
+                    });
+                    
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 1500);
+                }, i * 40);
+            }
+        }
+    </script>
+</body>
+</html>
